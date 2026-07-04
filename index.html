@@ -491,6 +491,169 @@
     .safety { display: inline-flex; align-items:center; gap: 8px; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .085em; color: #aeeed2; }
     .safety::before { content: "✓"; display: grid; place-items: center; width: 18px; height:18px; border-radius: 50%; background: rgba(85,228,168,.13); border: 1px solid rgba(85,228,168,.26); }
 
+    .learning-map, .install-board, .operator-board {
+      margin: 20px 0;
+      border: 1px solid rgba(153, 193, 234, .15);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(12, 30, 53, .64), rgba(8, 20, 38, .48));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+      padding: 22px;
+    }
+    .section-heading {
+      display: grid;
+      gap: 9px;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+    .section-heading.compact { margin-bottom: 14px; }
+    .section-heading h2, .rules-panel h2 {
+      margin: 0;
+      color: #f4fbff;
+      font-size: clamp(1.25rem, 2.2vw, 2rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.62;
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+    .pipeline-card {
+      min-width: 0;
+      border: 1px solid rgba(153, 193, 234, .13);
+      border-radius: 18px;
+      background: rgba(6, 18, 34, .44);
+      padding: 16px;
+    }
+    .pipeline-card span {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      color: #c9f5ff;
+      border: 1px solid rgba(65,214,255,.28);
+      background: rgba(65,214,255,.09);
+      font-size: .72rem;
+      font-weight: 900;
+    }
+    .pipeline-card h3 {
+      margin: 13px 0 8px;
+      color: #eff8ff;
+      font-size: 1rem;
+      line-height: 1.15;
+      letter-spacing: -.018em;
+    }
+    .pipeline-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.52;
+    }
+    .pipeline-card strong {
+      display: block;
+      margin-top: 12px;
+      color: #bff7dc;
+      font-size: .73rem;
+      line-height: 1.35;
+    }
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .install-step {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      min-width: 0;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(85,228,168,.14);
+      background: rgba(85,228,168,.055);
+    }
+    .install-step b {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 9px;
+      color: #08162a;
+      background: var(--green);
+      font-size: .75rem;
+    }
+    .install-step p {
+      margin: 0;
+      color: #c4d7e8;
+      font-size: .74rem;
+      line-height: 1.42;
+    }
+    .operator-board {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .rules-panel, .rhythm-panel {
+      min-width: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(153, 193, 234, .13);
+      background: rgba(6, 18, 34, .42);
+      padding: 18px;
+    }
+    .rules-panel ul {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .rules-panel li {
+      position: relative;
+      padding-left: 20px;
+      color: #c7d8e9;
+      font-size: .82rem;
+      line-height: 1.48;
+    }
+    .rules-panel li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .48rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 12px rgba(255,110,174,.7);
+    }
+    .rhythm-panel { display: grid; gap: 10px; }
+    .rhythm-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(153,193,234,.11);
+    }
+    .rhythm-row:last-child { border-bottom: 0; }
+    .rhythm-row b {
+      color: #e7f8ff;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .rhythm-row span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.48;
+    }
+
     @keyframes packet { 0% { left: 0; opacity: 0; } 9% { opacity: 1; } 84% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
     @keyframes pulse { 50% { transform: scale(.78); opacity: .7; } }
     @keyframes sheen { 0%, 76%, 100% { transform: translateX(-110%); } 88% { transform: translateX(110%); } }
@@ -499,6 +662,8 @@
       .flow { grid-template-columns: 1fr 48px 1.15fr 48px 1.6fr 48px 1.25fr; }
       .system { padding: 22px; }
       .node { padding: 15px; }
+      .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+      .install-grid { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 920px) {
       header { display:block; }
@@ -515,12 +680,16 @@
       .db-grid { grid-template-columns: repeat(3, 1fr); }
       .truth-stack { grid-template-columns: 1.1fr .9fr .95fr; }
       .warehouse-title { margin: 2px 0; }
+      .operator-board { grid-template-columns: 1fr; }
+      .install-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 620px) {
       .page { width: min(100% - 24px, 1480px); padding-top: 28px; }
       .system { padding: 14px; border-radius: 22px; }
       h1 { font-size: clamp(2.28rem, 13vw, 3.7rem); }
-      .db-grid, .truth-stack, .student-guide { grid-template-columns: 1fr; }
+      .db-grid, .truth-stack, .student-guide, .pipeline-steps, .install-grid { grid-template-columns: 1fr; }
+      .learning-map, .install-board, .operator-board { padding: 16px; border-radius: 20px; }
+      .rhythm-row { grid-template-columns: 1fr; gap: 6px; }
       .bottom-caption { display: grid; }
       .legend { gap: 10px 14px; }
     }
@@ -539,7 +708,7 @@
         <div class="eyebrow">Student guide • live revenue operations architecture</div>
         <h1>Your Agency B2B<br>Acquisition System</h1>
       </div>
-      <p class="subtitle">A student-friendly map of how lead data travels from ads into a CRM, then into one Google Sheets workbook for tracking, sales decisions and reporting.</p>
+      <p class="subtitle">A student-friendly map of the full agency onboarding pipeline: how prospects become paying clients, how onboarding turns into delivery, and how the workbook keeps the agency out of chaos.</p>
     </header>
 
     <section class="student-guide" aria-label="Key terms for students">
@@ -559,6 +728,68 @@
       <div class="term-card" data-step="3">
         <strong>RAW = system-captured data</strong>
         <p>RAW tabs keep the original GHL information. They are not where salespeople manually decide whether a lead closed.</p>
+      </div>
+    </section>
+
+    <section class="learning-map" aria-label="Agency onboarding pipeline overview">
+      <div class="section-heading">
+        <div class="guide-kicker">The agency pipeline students must understand</div>
+        <h2>Do not think of this as one spreadsheet. Think of it as the operating system for a client journey.</h2>
+        <p>Every client should move through the same path: prospect, sales, payment, onboarding, campaign launch, weekly reporting, then renewal or referral. The tools only matter because they make that path repeatable.</p>
+      </div>
+      <div class="pipeline-steps">
+        <article class="pipeline-card">
+          <span>01</span>
+          <h3>Prospect enters the agency world</h3>
+          <p>A lead comes from ads, outreach, referrals, landing pages, or forms. The agency tracks the opportunity inside the prospect pipeline instead of relying on memory, DMs, or scattered notes.</p>
+          <strong>Student job: never lose the next follow-up.</strong>
+        </article>
+        <article class="pipeline-card">
+          <span>02</span>
+          <h3>Sales creates the promise</h3>
+          <p>The agency qualifies the prospect, explains the offer, handles objections, and records the expected service, price, owner, stage, and close status.</p>
+          <strong>Student job: make the promise clear before money lands.</strong>
+        </article>
+        <article class="pipeline-card">
+          <span>03</span>
+          <h3>Payment triggers onboarding</h3>
+          <p>A sale is not complete when payment arrives. Fulfillment starts when the client workspace, Drive folder, onboarding form, access checklist, and kickoff actions are ready.</p>
+          <strong>Student job: turn the sale into a clean handoff.</strong>
+        </article>
+        <article class="pipeline-card">
+          <span>04</span>
+          <h3>Onboarding collects the truth</h3>
+          <p>The client provides access, ICP, offer details, proof, rules, brand material, calendar details, and campaign inputs. This prevents the delivery team from guessing.</p>
+          <strong>Student job: collect everything needed to launch.</strong>
+        </article>
+        <article class="pipeline-card">
+          <span>05</span>
+          <h3>Campaign launch creates activity</h3>
+          <p>GHL, forms, webhooks, Apps Script, and Sheets move lead data into one workbook. RAW tabs capture system data; CLOSING_HUB captures human sales decisions.</p>
+          <strong>Student job: know which tab owns which truth.</strong>
+        </article>
+        <article class="pipeline-card">
+          <span>06</span>
+          <h3>Reporting proves progress</h3>
+          <p>Weekly updates turn results, blockers, approvals, next experiments, and client input into a predictable rhythm. This is how the agency stays trusted.</p>
+          <strong>Student job: report before the client has to ask.</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="install-board" aria-label="Agency OS setup order">
+      <div class="section-heading compact">
+        <div class="guide-kicker">Install order from the setup guide</div>
+        <h2>Build the workflow before adding automation.</h2>
+      </div>
+      <div class="install-grid">
+        <div class="install-step"><b>1</b><p>Copy the Agency Command Center and rename it for your agency.</p></div>
+        <div class="install-step"><b>2</b><p>Customize settings: stages, owners, services, reporting cadence.</p></div>
+        <div class="install-step"><b>3</b><p>Copy the Client Workspace and keep a clean master template.</p></div>
+        <div class="install-step"><b>4</b><p>Create the Google Drive client folder structure.</p></div>
+        <div class="install-step"><b>5</b><p>Build the Client Onboarding Google Form from the spec.</p></div>
+        <div class="install-step"><b>6</b><p>Save weekly update, access checklist, and SOP docs as templates.</p></div>
+        <div class="install-step"><b>7</b><p>Complete the readiness checklist before accepting a client.</p></div>
       </div>
     </section>
 
@@ -708,6 +939,26 @@
       <div><strong>Student rule of thumb:</strong> RAW tabs preserve what the system said; CLOSING_HUB records what sales decided; HELPERS calculates; DASHBOARD displays.</div>
       <div class="safety">Data integrity by design</div>
     </div>
+
+    <section class="operator-board" aria-label="Weekly agency operator rhythm and rules">
+      <div class="rules-panel">
+        <div class="guide-kicker">Non-negotiable rules</div>
+        <h2>The system only works when every truth has one home.</h2>
+        <ul>
+          <li>Run sales from the Prospect Pipeline, not memory or message threads.</li>
+          <li>A client needs one workspace where status, blockers, next actions, and results are visible in 30 seconds.</li>
+          <li>Every recurring process needs an owner, a trigger, a definition of done, and one source of truth.</li>
+          <li>Automation comes after the manual workflow is clear and stable.</li>
+        </ul>
+      </div>
+      <div class="rhythm-panel">
+        <div class="guide-kicker">Weekly operator rhythm</div>
+        <div class="rhythm-row"><b>Daily</b><span>Review follow-ups, blockers, campaign status, and incoming approvals.</span></div>
+        <div class="rhythm-row"><b>Start of week</b><span>Review dashboard, delivery overview, client health, reports due, and priorities.</span></div>
+        <div class="rhythm-row"><b>Reporting day</b><span>Prepare results, weekly update, client input required, and next experiment.</span></div>
+        <div class="rhythm-row"><b>End of week</b><span>Capture wins, bottlenecks, SOP updates, renewal chances, and testimonial opportunities.</span></div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
